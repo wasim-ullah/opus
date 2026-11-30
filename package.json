@@ -1,1 +1,1 @@
-{ "name": "opusmeds-dashboard", "private": true, "dependencies": { "@vercel/blob": "^1.0.0" } }
+{"name":"opusmeds-dashboard","private":true,"dependencies":{"@vercel/blob": "^2.9.0"}}

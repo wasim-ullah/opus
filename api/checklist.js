@@ -1,11 +1,11 @@
-const { put, list } = require('@vercel/blob');
+const { put, get } = require('@vercel/blob');
 const PATH = 'opusmeds/yair-checklist.json';
 
 async function read() {
-  const { blobs } = await list({ prefix: PATH, limit: 1 });
-  if (!blobs.length) return {};
-  const r = await fetch(blobs[0].url + '?t=' + Date.now(), { cache: 'no-store' });
-  return r.ok ? r.json() : {};
+  const r = await get(PATH, { access: 'private' });
+  if (!r || r.statusCode !== 200) return {};
+  const txt = await new Response(r.stream).text();
+  try { return JSON.parse(txt); } catch (e) { return {}; }
 }
 
 module.exports = async (req, res) => {
@@ -22,14 +22,14 @@ module.exports = async (req, res) => {
         if (++n > 40) break;
       }
       await put(PATH, JSON.stringify(data), {
-        access: 'public', addRandomSuffix: false, allowOverwrite: true,
-        contentType: 'application/json', cacheControlMaxAge: 60,
+        access: 'private', addRandomSuffix: false, allowOverwrite: true,
+        contentType: 'application/json',
       });
     } else if (req.method !== 'GET') {
       return res.status(405).json({ error: 'method' });
     }
     res.status(200).json({ data });
   } catch (e) {
-    res.status(500).json({ error: 'store' });
+    res.status(500).json({ error: 'store', msg: String(e && e.message || e).slice(0, 160) });
   }
 };
