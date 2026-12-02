@@ -74,6 +74,30 @@ document.getElementById("ycopy").onclick=function(){var t="Yair's checklist\n";b
 if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg.textContent="Copied"},function(){prompt("Copy:",t)});else prompt("Copy:",t)}})();
 </script>
 
+<h3 style="margin:30px 0 8px;font-size:16px;color:var(--ink2)">Update from Yair (2 December)</h3>
+<div class="card scroll"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Checkout: terms checkbox above the card details; Place Order sits under the card (no longer floats over the checkbox)</td><td>Approved 2 Dec; to go live</td></tr>
+<tr><td>Result page: Proceed to Checkout as a full-width button right under the Monthly / One-time options</td><td>Approved 2 Dec; to go live</td></tr>
+<tr><td>DNS record svc.opusmeds.com → usv.stape.io (DNS only)</td><td>Added by Yair; verifying in Stape</td></tr>
+<tr><td>Server move to a host that signs a BAA</td><td>Going ahead. BAA signed and full backup before anything moves; Yair sends the date and time in advance</td></tr>
+<tr><td>Test order inside the Instagram / Facebook app (for the Clarity gap)</td><td>Yair to send the exact time</td></tr>
+<tr><td>Refund reasons typed into WooCommerce for every refund from now on</td><td>Agreed by Yair</td></tr>
+</table></div>
+<h3 style="margin:24px 0 8px;font-size:16px;color:var(--ink2)">Refund reasons, all 16 refunds since March (from Yair)</h3>
+<div class="card scroll"><table>
+<tr><th>Reason</th><th>Refunds</th><th>Orders</th></tr>
+<tr><td><b>State not served</b> (they only ship to New York and Florida)</td><td><b>7</b></td><td>104812 (GA), 104800 (CA), 104786 (NJ), 104788 (NJ), 104687 (NJ), 104694 (TX), 104640 (other)</td></tr>
+<tr><td>Never finished the medical survey, so nothing could be prescribed</td><td>2</td><td>104781, 104861 (same customer, two months apart)</td></tr>
+<tr><td>Customer asked to cancel by email</td><td>1</td><td>104642</td></tr>
+<tr><td>Chargeback on an earlier order; this one refunded and subscription cancelled</td><td>1</td><td>104885</td></tr>
+<tr><td>Package lost in the mail (still shows "Shipped")</td><td>1</td><td>104683</td></tr>
+<tr><td>Duplicate order</td><td>1</td><td>104746</td></tr>
+<tr><td>Changed order</td><td>1</td><td>104722</td></tr>
+<tr><td>Test order</td><td>1</td><td>104291</td></tr>
+</table></div>
+<p class="note"><b>What this means for the ads:</b> 7 of 16 refunds (44%) were people in states OpusMeds does not serve, mostly from Facebook and Instagram. When ads restart, target New York and Florida only. Stopping the questionnaire or checkout for out-of-state addresses before payment would also prevent charge-then-refund. Order 104683 should be marked refunded so it stops showing as "Shipped".</p>
+
 <h3 style="margin:30px 0 8px;font-size:16px;color:var(--ink2)">Approved by Yair (29 November checklist)</h3>
 <div class="card scroll"><table>
 <tr><th>Approved item</th><th>Status</th></tr>
@@ -173,7 +197,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg.text
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>Google Analytics property (opusmeds.com)</td><td>Exists. Added to the Tag Manager container as a draft tag only; nothing is published on the site.</td></tr>
 <tr><td>Tag Manager container (web)</td><td>Created; draft only. Needs consent banner (Cookiebot) before publishing.</td></tr>
-<tr><td>Stape server-side container</td><td>Created on the free plan. Waiting for the DNS record (decision 2 above). BAA question going to Stape support.</td></tr>
+<tr><td>Stape server-side container</td><td>Created on the free plan. DNS record added by Yair on 2 December; domain verification in Stape next. BAA question going to Stape support.</td></tr>
 <tr><td>Cookiebot</td><td>Domain added (trial). Not installed; waiting for approval.</td></tr>
 <tr><td>Questionnaire pages</td><td>Ad and analytics tags removed; stay tag-free until legal and vendor agreements are confirmed.</td></tr>
 <tr><td>Clarity</td><td>Last 30 days: about 74% of sessions on mobile, about 58% inside the Instagram or Facebook app. Clarity is installed on the site with strict masking on questionnaire and result pages. Mobile sessions are not yet followed through checkout, and the cause is not confirmed: Yair's in-app test order needs to be repeated and its time noted so the recording can be found.</td></tr>
