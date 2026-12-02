@@ -96,7 +96,7 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg.text
 <tr><td>Changed order</td><td>1</td><td>104722</td></tr>
 <tr><td>Test order</td><td>1</td><td>104291</td></tr>
 </table></div>
-<p class="note"><b>What this means for the ads:</b> 7 of 16 refunds (44%) were people in states OpusMeds does not serve, mostly from Facebook and Instagram. When ads restart, target New York and Florida only. Stopping the questionnaire or checkout for out-of-state addresses before payment would also prevent charge-then-refund. Order 104683 should be marked refunded so it stops showing as "Shipped".</p>
+<p class="note"><b>What this means for the ads:</b> 7 of 16 refunds (44%) were people in states OpusMeds does not serve, mostly from Facebook and Instagram. When ads restart, target New York and Florida only. Checked 3 Dec: the two ad sets that spent recently already include only New York and Florida and exclude every other state, so check that Meta's location option is "people living in" these states (not "living in or recently in"), and block out-of-state addresses before payment. Stopping the questionnaire or checkout for out-of-state addresses before payment would also prevent charge-then-refund. Order 104683 should be marked refunded so it stops showing as "Shipped".</p>
 
 <h3 style="margin:30px 0 8px;font-size:16px;color:var(--ink2)">Approved by Yair (29 November checklist)</h3>
 <div class="card scroll"><table>
@@ -107,10 +107,10 @@ if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){msg.text
 <tr><td>Result page: sticky "Proceed to checkout" bar on phones</td><td>Replaced per Yair's feedback with a full-width button under the options; live since 2 Dec</td></tr>
 <tr><td>Result page: button and price above the product image</td><td>Live since 2 Dec</td></tr>
 <tr><td>Cart-message buttons at least 44px tall</td><td>Live since 2 Dec</td></tr>
-<tr><td>Clear "try another card" message after a failed payment</td><td>Approved, not built yet</td></tr>
-<tr><td>Test Apple Pay and Google Pay</td><td>Approved, not built yet</td></tr>
-<tr><td>Check the automatic add-to-cart (stop it or show an "added to your cart" line)</td><td>Approved, not built yet</td></tr>
-<tr><td>Full-refund promise next to the button on the result page</td><td>Approved, not built yet</td></tr>
+<tr><td>Clear "try another card" message after a failed payment</td><td>Built 3 Dec, preview only. Wording for approval: "Your card was not charged. Please check the card details, or try a different card."</td></tr>
+<tr><td>Test Apple Pay and Google Pay</td><td>Checked 3 Dec: switched on in Stripe, but a custom site plugin (opusmeds-stripe-pmc-guard) hides them at checkout on purpose. Needs a decision with the developer before showing them</td></tr>
+<tr><td>Check the automatic add-to-cart (stop it or show an "added to your cart" line)</td><td>Checked 3 Dec: each result page adds its medicine and keeps earlier ones, so a repeat visitor can reach checkout with several prescriptions (test cart held 3). Fix needs the developer: replace the cart instead of adding</td></tr>
+<tr><td>Full-refund promise next to the button on the result page</td><td>Built 3 Dec, preview only: moves the site's existing "refunded in full" box right under Proceed to Checkout (no new wording)</td></tr>
 <tr><td>Delete the "TEST Wasim" questionnaire entries</td><td>Approved; to be deleted</td></tr>
 </table></div>
 <p class="note">Approved means Yair ticked Confirmed with no remarks. "Preview only" means customers do not see it yet; it shows on links ending ?opuspreview=1. The exact wording of the refund line and the cookie message still needs his approval (see section 0 above).</p>
