@@ -68,7 +68,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <tr><td>3 Dec</td><td>Simple cookie notice on questionnaire pages (replaces the Cookiebot plan)</td><td>Your choice of a simple message</td></tr>
 <tr><td>3 Dec</td><td>Meta pixel and Google tags removed from checkout, cart and account pages (questionnaire pages were already clean)</td><td>These pages show the prescription; no ad tags until legal approves</td></tr>
 <tr><td>3 Dec</td><td>Meta: "Reach more people likely to respond" switched off on the birth control ad set (the men's ad set already uses strict location controls). Campaigns still off</td><td>It was also reaching people interested in or near NY/FL, a likely source of out-of-state orders</td></tr>
-<tr><td>3 Dec</td><td>Tracking domain svc.opusmeds.com verified in Stape and connected in Tag Manager (draft, not published)</td><td>Groundwork for a purchase signal</td></tr>
+<tr><td>4 Dec</td><td>Stape server tracking live on svc.opusmeds.com: Google Analytics runs through your own domain with visitor IP addresses hidden from Google, plus a new "start consultation" event when someone clicks into a questionnaire (no health details sent). Checked in Google Analytics realtime and a live click test. Meta server connection built but paused (see below)</td><td>First-party analytics that ad blockers and browser limits affect less</td></tr>
 <tr><td>3 Dec</td><td>One Meta pixel: the site now uses the OpusMeds Pixel (4340747922810726, OpusMeds business) instead of the old pixel. Still off questionnaire, result, checkout, cart and account pages</td><td>Two pixels in two businesses was a review finding; new campaigns will run from the OpusMeds ad account</td></tr>
 </table></div>
 <p class="note">Each change was tested on a phone-size screen with a real result link and checkout, and the site cache was cleared.</p>
@@ -84,7 +84,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <div class="card scroll"><table>
 <tr><th>Item</th><th>Options</th></tr>
 <tr><td>Checkout: hide order notes and "ship to a different address"</td><td>Fewer fields on a phone. Not changed; waiting for your OK</td></tr>
-<tr><td>Purchase signal to Meta</td><td>Not possible: Meta has classified opusmeds.com as a health and wellness provider on both pixels (review rejected 12 Nov 2026) and blocks Purchase and other lower-funnel events. New campaigns optimise on allowed events (landing page views, product views); real sales are measured in WooCommerce with UTM links</td></tr>
+<tr><td>Purchase signal to Meta</td><td>Not possible: Meta now fully blocks website events from opusmeds.com on both pixels (Events Manager diagnostic seen 4 Dec 2026; earlier review rejected 12 Nov 2026), mid-funnel events included. New campaigns optimise for link clicks; real sales are measured in WooCommerce with UTM links. Google Ads can track sales without health details (OpusMeds has LegitScript certification), if you want to start there</td></tr>
 <tr><td>Campaign structure for relaunch</td><td>Proposed below; we can rebuild it on our side once you approve</td></tr>
 <tr><td>Relaunch timing</td><td>Your call; best after the server move and once tracking is decided</td></tr>
 </table></div>
@@ -92,8 +92,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <h3 style="margin:22px 0 8px;font-size:16px">Proposed campaign structure (for approval)</h3>
 <div class="card scroll"><table>
 <tr><th>Campaign</th><th>Setup</th><th>Budget</th></tr>
-<tr><td>1. Men's sexual health (ED)</td><td>Sales objective, one ad set, men 30 to 65+, people living in NY and FL only (strict location controls), 3 to 4 best existing ads, landing on the questionnaire</td><td>$25 a day</td></tr>
-<tr><td>2. Birth control</td><td>Sales objective, one ad set, women 18 to 45, people living in NY and FL only, 3 to 4 best existing ads</td><td>$25 a day</td></tr>
+<tr><td>1. Men's sexual health (ED)</td><td>Traffic objective optimised for link clicks, one ad set, men 30 to 65+, people living in NY and FL only (strict location controls), 3 to 4 best existing ads, landing on the questionnaire</td><td>$25 a day</td></tr>
+<tr><td>2. Birth control</td><td>Traffic objective optimised for link clicks, one ad set, women 18 to 45, people living in NY and FL only, 3 to 4 best existing ads</td><td>$25 a day</td></tr>
 <tr><td>Stop rule</td><td colspan="2">Pause an ad set if it spends $150 with no paid order, or after 7 days if cost per paid order is above your target. Judge by WooCommerce paid orders, not Meta's numbers</td></tr>
 <tr><td>Later</td><td colspan="2">Hair loss and other products once these two show paid orders at an acceptable cost</td></tr>
 </table></div>
