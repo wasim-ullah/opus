@@ -69,6 +69,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <tr><td>3 Dec</td><td>Meta pixel and Google tags removed from checkout, cart and account pages (questionnaire pages were already clean)</td><td>These pages show the prescription; no ad tags until legal approves</td></tr>
 <tr><td>3 Dec</td><td>Meta: "Reach more people likely to respond" switched off on the birth control ad set (the men's ad set already uses strict location controls). Campaigns still off</td><td>It was also reaching people interested in or near NY/FL, a likely source of out-of-state orders</td></tr>
 <tr><td>3 Dec</td><td>Tracking domain svc.opusmeds.com verified in Stape and connected in Tag Manager (draft, not published)</td><td>Groundwork for a purchase signal</td></tr>
+<tr><td>3 Dec</td><td>One Meta pixel: the site now uses the OpusMeds Pixel (4340747922810726, OpusMeds business) instead of the old pixel. Still off questionnaire, result, checkout, cart and account pages</td><td>Two pixels in two businesses was a review finding; new campaigns will run from the OpusMeds ad account</td></tr>
 </table></div>
 <p class="note">Each change was tested on a phone-size screen with a real result link and checkout, and the site cache was cleared.</p>
 
@@ -83,7 +84,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <div class="card scroll"><table>
 <tr><th>Item</th><th>Options</th></tr>
 <tr><td>Checkout: hide order notes and "ship to a different address"</td><td>Fewer fields on a phone. Not changed; waiting for your OK</td></tr>
-<tr><td>Server-side tracking and a purchase signal to Meta</td><td>Stape signs a BAA only on a custom annual plan. Meta needs some customer data (at least IP and browser) with every purchase event, so "value and currency only" is not possible there. Please confirm with your compliance person before we publish</td></tr>
+<tr><td>Purchase signal to Meta</td><td>Not possible: Meta has classified opusmeds.com as a health and wellness provider on both pixels (review rejected 12 Nov 2026) and blocks Purchase and other lower-funnel events. New campaigns optimise on allowed events (landing page views, product views); real sales are measured in WooCommerce with UTM links</td></tr>
 <tr><td>Campaign structure for relaunch</td><td>Proposed below; we can rebuild it on our side once you approve</td></tr>
 <tr><td>Relaunch timing</td><td>Your call; best after the server move and once tracking is decided</td></tr>
 </table></div>
