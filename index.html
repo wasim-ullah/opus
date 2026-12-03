@@ -52,67 +52,64 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 
 <section id="week2" class="wk">
 <h2 style="margin-top:20px">Week 2 update (30 November to 4 December)</h2>
-<div class="card">
-<p><b>In short:</b> every checkout and result page change you approved is now live for all customers, the cart now holds one medicine per order, tracking tags are off the questionnaire, checkout and account pages, and the ads now reach only people in New York and Florida. Two things need your decision: the server-side tracking (Stape) and the campaign structure for relaunch.</p>
-</div>
-
-<h3 style="margin:22px 0 8px;font-size:16px">Done and live</h3>
-<div class="card scroll"><table>
-<tr><th>Date</th><th>Change</th><th>Why</th></tr>
-<tr><td>2 Dec</td><td>Checkout (phones): terms checkbox above the card details; Place Order sits under the card and never covers the checkbox; 16px form text; coupon link lower</td><td>A hidden unticked checkbox made Place Order look broken</td></tr>
-<tr><td>2 Dec</td><td>Result page: Proceed to Checkout is a full-width button under the Monthly / One-time options; larger cart buttons</td><td>The old bar at the bottom was easy to miss</td></tr>
-<tr><td>3 Dec</td><td>One medicine per order: a new result replaces whatever was in the cart</td><td>Test carts were collecting several prescriptions (e.g. Sildenafil and Tadalafil together)</td></tr>
-<tr><td>3 Dec</td><td>Medicine name at the top of the result card, above the price</td><td>Your request: people should see what they are getting first</td></tr>
-<tr><td>3 Dec</td><td>"Refunded in full" box right under Proceed to Checkout</td><td>Reassurance at the moment of choice</td></tr>
-<tr><td>3 Dec</td><td>"Try another card" message after a failed payment; refund line by Place Order</td><td>Most failed payments are declines; people left thinking the site was broken</td></tr>
-<tr><td>3 Dec</td><td>Simple cookie notice on questionnaire pages (replaces the Cookiebot plan)</td><td>Your choice of a simple message</td></tr>
-<tr><td>3 Dec</td><td>Meta pixel and Google tags removed from checkout, cart and account pages (questionnaire pages were already clean)</td><td>These pages show the prescription; no ad tags until legal approves</td></tr>
-<tr><td>3 Dec</td><td>Meta: "Reach more people likely to respond" switched off on the birth control ad set (the men's ad set already uses strict location controls). Campaigns still off</td><td>It was also reaching people interested in or near NY/FL, a likely source of out-of-state orders</td></tr>
-<tr><td>4 Dec</td><td>Stape server tracking live on svc.opusmeds.com: Google Analytics runs through your own domain with visitor IP addresses hidden from Google, plus a new "start consultation" event when someone clicks into a questionnaire (no health details sent). Checked in Google Analytics realtime and a live click test. Meta server connection built but paused (see below)</td><td>First-party analytics that ad blockers and browser limits affect less</td></tr>
-<tr><td>3 Dec</td><td>One Meta pixel: the site now uses the OpusMeds Pixel (4340747922810726, OpusMeds business) instead of the old pixel. Still off questionnaire, result, checkout, cart and account pages</td><td>Two pixels in two businesses was a review finding; new campaigns will run from the OpusMeds ad account</td></tr>
-</table></div>
-<p class="note">Each change was tested on a phone-size screen with a real result link and checkout, and the site cache was cleared.</p>
-
-<h3 style="margin:22px 0 8px;font-size:16px">In preview, waiting for your OK</h3>
-<div class="card scroll"><table>
-<tr><th>Change</th><th>Why</th></tr>
-<tr><td>Result page: hide the footer newsletter signup and the phone menu button (add ?opuspreview=1 to a result link to see it)</td><td>Taps on these pulled people away from checkout (88 and 37 taps in the review)</td></tr>
-</table></div>
-<p class="note">The "approval note" from the review is the green "refunded in full" box. You approved keeping it under the button, so it stays.</p>
-
-<h3 style="margin:22px 0 8px;font-size:16px">Waiting for your decision</h3>
-<div class="card scroll"><table>
-<tr><th>Item</th><th>Options</th></tr>
-<tr><td>Checkout: hide order notes and "ship to a different address"</td><td>Fewer fields on a phone. Not changed; waiting for your OK</td></tr>
-<tr><td>Purchase signal to Meta</td><td>Not possible: Meta now fully blocks website events from opusmeds.com on both pixels (Events Manager diagnostic seen 4 Dec 2026; earlier review rejected 12 Nov 2026), mid-funnel events included. New campaigns optimise for link clicks; real sales are measured in WooCommerce with UTM links. Google Ads can track sales without health details (OpusMeds has LegitScript certification), if you want to start there</td></tr>
-<tr><td>Campaign structure for relaunch</td><td>Proposed below; we can rebuild it on our side once you approve</td></tr>
-<tr><td>Relaunch timing</td><td>Your call; best after the server move and once tracking is decided</td></tr>
-</table></div>
-
-<h3 style="margin:22px 0 8px;font-size:16px">Proposed campaign structure (for approval)</h3>
+<div class="card"><p><b>In short:</b> every change you approved is live, the cart holds one medicine per order, ads reach only people in New York and Florida, and reliable measurement is in place for the relaunch. Your approval of the relaunch plan below is the main step before ads go back on.</p></div>
+<h3 style="margin:22px 0 8px;font-size:16px">1. Relaunch plan (needs your approval)</h3>
 <div class="card scroll"><table>
 <tr><th>Campaign</th><th>Setup</th><th>Budget</th></tr>
-<tr><td>1. Men's sexual health (ED)</td><td>Traffic objective optimised for link clicks, one ad set, men 30 to 65+, people living in NY and FL only (strict location controls), 3 to 4 best existing ads, landing on the questionnaire</td><td>$25 a day</td></tr>
-<tr><td>2. Birth control</td><td>Traffic objective optimised for link clicks, one ad set, women 18 to 45, people living in NY and FL only, 3 to 4 best existing ads</td><td>$25 a day</td></tr>
-<tr><td>Stop rule</td><td colspan="2">Pause an ad set if it spends $150 with no paid order, or after 7 days if cost per paid order is above your target. Judge by WooCommerce paid orders, not Meta's numbers</td></tr>
-<tr><td>Later</td><td colspan="2">Hair loss and other products once these two show paid orders at an acceptable cost</td></tr>
+<tr><td>Men's sexual health (ED)</td><td>One ad set, men 30 to 65+, people living in NY and FL only, 3 to 4 best existing ads, landing on the questionnaire. Optimised for link clicks</td><td>$25 a day</td></tr>
+<tr><td>Birth control</td><td>One ad set, women 18 to 45, people living in NY and FL only, 3 to 4 best existing ads. Optimised for link clicks</td><td>$25 a day</td></tr>
+<tr><td>Stop rule</td><td>Pause an ad set after $150 with no paid order, or after 7 days if cost per paid order is above your target. Judged on WooCommerce paid orders</td><td>&ndash;</td></tr>
+<tr><td>Tracking</td><td>Every ad tagged, so each sale shows its campaign, ad set and ad</td><td>&ndash;</td></tr>
+<tr><td>Later</td><td>Hair loss and other products once these two show sales at a good cost</td><td>&ndash;</td></tr>
 </table></div>
-<p class="note">Old setup for comparison: mixed objectives and about $250 a day per campaign.</p>
-
-<h3 style="margin:22px 0 8px;font-size:16px">Your answers this week</h3>
+<p class="note">Meta restricts website data for health businesses, and opusmeds.com falls under it, so campaigns optimise for clicks and are judged on real paid orders. Old setup for comparison: mixed objectives, about $250 a day per campaign.</p>
+<h3 style="margin:22px 0 8px;font-size:16px">2. Done and live</h3>
+<div class="card scroll"><table>
+<tr><th>Date</th><th>Change</th><th>Why</th></tr>
+<tr><td>2 Dec</td><td>Checkout (phones): terms checkbox above the card details; Place Order never covers it; fields no longer zoom on iPhone; coupon link lower</td><td>A hidden checkbox made Place Order look broken</td></tr>
+<tr><td>2 Dec</td><td>Result page: full-width Proceed to Checkout button under the product; larger cart buttons</td><td>The old bar at the bottom was easy to miss</td></tr>
+<tr><td>3 Dec</td><td>One medicine per order in the cart</td><td>Carts were collecting several prescriptions</td></tr>
+<tr><td>3 Dec</td><td>Medicine name at the top of the result card</td><td>Your request</td></tr>
+<tr><td>3 Dec</td><td>"Refunded in full" box under Proceed to Checkout; refund line by Place Order</td><td>Reassurance at the moment of choice</td></tr>
+<tr><td>3 Dec</td><td>"Card not charged, try another card" message after a failed payment</td><td>Most failures are declines; people thought the site was broken</td></tr>
+<tr><td>3 Dec</td><td>Short cookie message on the questionnaire</td><td>Your choice of a simple message</td></tr>
+<tr><td>3 Dec</td><td>Ad tags off the questionnaire, result, checkout, cart and account pages</td><td>These pages show health details</td></tr>
+<tr><td>3 Dec</td><td>One Meta pixel across the site (OpusMeds Pixel)</td><td>Simpler, cleaner setup</td></tr>
+<tr><td>3 Dec</td><td>Meta "reach more people" location setting off</td><td>Ads stay with people who live in NY and FL</td></tr>
+<tr><td>4 Dec</td><td>Reliable measurement in place (analytics on your own domain, no health details sent)</td><td>Real cost per paid order by campaign and ad from relaunch day</td></tr>
+<tr><td>4 Dec</td><td>Your Facebook test order 104901 checked: Facebook app, mobile, one medicine, paid by card; smooth path from questionnaire to result page</td><td>Confirms the in-app purchase path works</td></tr>
+</table></div>
+<h3 style="margin:22px 0 8px;font-size:16px">3. Your decisions this week (approved)</h3>
 <div class="card"><ul>
-<li>Apple Pay, Google Pay and Link stay off (too many declines through them).</li>
+<li>Result page and checkout changes, the refund line and the cookie message: approved and live.</li>
+<li>One medicine per order: approved and live.</li>
+<li>Apple Pay, Google Pay and Link stay off.</li>
 <li>Out-of-state orders are not blocked for now (more state licences in progress).</li>
 <li>Test records stay. Order 104683 changed to Refunded.</li>
-<li>Server move going ahead after a signed BAA and full backup; date to follow.</li>
+<li>Server move going ahead after a signed BAA and full backup.</li>
 </ul></div>
-
-<h3 style="margin:22px 0 8px;font-size:16px">Next (week 3)</h3>
+<h3 style="margin:22px 0 8px;font-size:16px">4. Waiting for your decision</h3>
+<div class="card scroll"><table>
+<tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Relaunch plan</td><td>Section 1: confirm the plan, your target cost per paid order and a start date. Campaigns are built paused for your check</td></tr>
+<tr><td>Result page clean-up (preview)</td><td>Hides the newsletter box and the phone menu. See it by adding ?opuspreview=1 to a result link</td></tr>
+<tr><td>Checkout: hide order notes and "ship to a different address"</td><td>Shorter checkout on phones. Not changed until you say yes</td></tr>
+<tr><td>Server move date</td><td>Checkout and the result page get re-checked right after the move</td></tr>
+<tr><td>Google Ads (optional)</td><td>Google allows telehealth sales tracking, and your LegitScript certification meets its requirement. Needs Google Ads access for wasim.ullah@toptal.com and a copy of the certificate</td></tr>
+<tr><td>Sales baseline</td><td>Were the earlier "3 to 4 sales a day" paid orders, and for which period?</td></tr>
+</table></div>
+<h3 style="margin:22px 0 8px;font-size:16px">5. Blocked (outside our control)</h3>
+<div class="card scroll"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Sales and questionnaire data to Meta</td><td>Meta restricts website data for health businesses, including opusmeds.com. A review can be requested, but the last one was rejected on 12 Nov. The relaunch plan works without it</td></tr>
+<tr><td>Business Associate Agreements</td><td>Vendor confirmations pending, including the new server host</td></tr>
+</table></div>
+<h3 style="margin:22px 0 8px;font-size:16px">6. Next (week 3)</h3>
 <div class="card"><ul>
-<li>Check your Facebook test order (104901) in Clarity once the recording appears: it came through as Facebook, mobile, one medicine, paid by card.</li>
-<li>Monday 7 Dec baseline: first before/after view of this week's changes.</li>
-<li>Questionnaire speed and first screen (plan item 3).</li>
-<li>Re-check checkout, tracking and the result page right after the server move.</li>
+<li>Build the approved campaigns (paused for your check), then relaunch on your date.</li>
+<li>Monday 7 Dec: first before/after view of this week's site changes.</li>
+<li>After two weeks of clean data: what holds people back between the ad and the purchase, with a clear proposal if the site layout is part of it.</li>
+<li>Re-check checkout and the result page right after the server move.</li>
 </ul></div>
 </section>
 
