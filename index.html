@@ -52,7 +52,28 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 
 <section id="week4" class="wk">
 <h2 style="margin-top:20px">Week 4 update (12 to 17 December)</h2>
-<div class="card"><p><b>In short:</b> we now know where people drop out. About 85% of people who open the ED questionnaire leave on its welcome screen, before the first question, and most of the rest leave when asked for name, date of birth, email and phone. The ads keep bringing cheap visits ($261 for 637 landing page views), but no new paid order came from them this week. Your team built two questionnaire versions to test both drop-off points, and the A/B campaigns are ready as drafts. Google Ads sales tracking is live, both Search campaigns are built and paused, and the ad disapprovals are under appeal.</p></div>
+<div class="card"><p><b>In short:</b> four weeks in, the account is cleaner, safer and measurable, and we now know exactly where people drop out. About 85% of people who open the ED questionnaire leave on its welcome screen, and most of the rest leave when asked for name, date of birth, email and phone. Sales have not moved yet. The ads bring cheap visits ($261 for 637 landing page views this week) but no new paid order came from them. The next four weeks are about fixing the questionnaire and the site structure, testing each change, and getting compliant conversion tracking in place. Blockers, options, risks and the plan for weeks 5 to 8 are in sections 8 to 12.</p></div>
+
+<h3 style="margin:22px 0 8px;font-size:16px">Four weeks so far: what we achieved</h3>
+<div class="grid">
+<div class="card"><h3>Done and working</h3><ul class="find">
+<li>Spend cut from about $250 a day per campaign to $25 a day each while we measure. The old setup cost about $636 of spend per paid order.</li>
+<li>Ads reach people living in New York and Florida only. Out-of-state customers were 7 of 16 refunds.</li>
+<li>Mobile checkout fixed: Place Order no longer covers the terms box, 16px fields, a "try another card" message and the refund line. One medicine per order in the cart.</li>
+<li>Privacy-safe tracking: one Meta pixel, ad and analytics tags off the health pages, Google Analytics on general pages only, Google Ads purchases sent as order value and order ID only.</li>
+<li>Landing pages load from cache in about 0.2 seconds.</li>
+<li>Every questionnaire step is now counted (two counters), so for the first time we can see where people stop.</li>
+<li>Google Ads: certification confirmed active, two Search campaigns built as split tests and paused, ad appeals filed.</li>
+<li>Our own ED and birth control video ads are live; versions A and B of the questionnaire are built.</li>
+</ul></div>
+<div class="card"><h3>Not there yet</h3><ul class="find">
+<li>No clear rise in paid orders from ads. One possible ad order in four weeks (#104914).</li>
+<li>Meta can't optimize for sales on this site, so cheap visits are not turning into questionnaire starts.</li>
+<li>The questionnaire is still the main leak: 57 screens before a price, with contact details asked first.</li>
+<li>The core of the 20 Nov plan (questionnaire rebuild, landing page copy, A/B testing) is only starting now.</li>
+<li>Several approvals and developer tasks are still open (section 7).</li>
+</ul></div>
+</div>
 
 <h3 style="margin:22px 0 8px;font-size:16px">1. Ad results (12 to 16 December)</h3>
 <div class="card scroll"><table>
@@ -73,7 +94,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <h3 style="margin:22px 0 8px;font-size:16px">3. Why the traffic is weaker than the old campaigns</h3>
 <div class="card"><ul>
 <li>The old campaigns (June to September) were set to find people who reach checkout or finish the survey, and paid $2.77 to $5 per landing page view.</li>
-<li>Today's campaigns can only aim for landing page views, at $0.31 to $0.55. Meta's data restriction on the pixel means it only receives page views from the site, so it can't look for people who finish questionnaires (Add to cart and View content stopped arriving around 26 Nov).</li>
+<li>Today's campaigns can only aim for landing page views, at $0.31 to $0.55. Meta has the site in a restricted health category, so it won't optimize for checkout or purchase events. We also took ad tags off the questionnaire, cart and checkout pages for privacy. Meta now gets page views only, so it can't look for people who finish questionnaires.</li>
 <li>We now get more visits a day than at $250 a day, but they are cheaper visits that leave fast. Fixing the questionnaire start will do more than adding budget.</li>
 </ul></div>
 
@@ -132,14 +153,59 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--ink2);font-size:13px}
 <tr><td>Stape Pro</td><td>Confirm the upgrade is done</td></tr>
 </table></div>
 
-<h3 style="margin:22px 0 8px;font-size:16px">8. Next (week 5)</h3>
-<div class="card"><ul>
-<li>Launch the A/B test once the drafts are checked, and read it step by step on the funnel counter. The early drops are large enough to read within one to two weeks at this budget.</li>
-<li>Google: follow the appeal on the 18 ads, then improve ad strength and add sitelinks. Campaigns stay paused until your final OK.</li>
-<li>Mark "start consultation" as a conversion in Google Analytics.</li>
-<li>Check the ED checkout test after 3 days to see whether Meta gets enough checkout events to optimize.</li>
-<li>Daily new-order checks, renewals left out.</li>
-</ul></div>
+<h3 style="margin:22px 0 8px;font-size:16px">8. Blockers, by side</h3>
+<div class="card scroll"><table>
+<tr><th>Side</th><th>Blocker</th><th>Effect</th><th>Way forward</th></tr>
+<tr><td>Meta</td><td>Site placed in a restricted health and wellness category (shown in Events Manager). Review requested on 10 Dec; the previous one was rejected on 12 Nov</td><td>No optimization for checkout or purchase; weaker audiences and retargeting; Meta can only aim for cheap clicks</td><td>Keep the review open. Test what is still allowed (section 9). Make the site convert better so cheap visits still turn into starts</td></tr>
+<tr><td>Meta</td><td>Prescription drug ads need LegitScript plus Meta's own authorization</td><td>Already in place for opusmeds.com (US)</td><td>Keep ads and landing pages inside the authorized scope; avoid wording that can trigger a new review</td></tr>
+<tr><td>Google</td><td>Healthcare certification is active, but the ads are blocked for restricted drug terms found on the landing pages</td><td>Search campaigns can't run yet</td><td>Appeal filed 17 Dec. If refused: landing pages for Google traffic without medicine names, or extend the certification to those terms</td></tr>
+<tr><td>HIPAA and BAAs</td><td>No identifiers or health details can go to an ad or tracking tool without a signed BAA</td><td>No enhanced conversions, no customer list audiences, purchase data limited to order value</td><td>Pick one BAA vendor for server-side tracking: Stape on a custom annual plan, or Ours Privacy (the option you forwarded on 9 Dec). Google Ads conversions first</td></tr>
+<tr><td>Website</td><td>Long questionnaire, contact details first, result page that doesn't match the ad, extra checkout fields</td><td>About 85% leave on the first screen; few reach a price</td><td>Low-cost structure changes inside the current theme (section 10), tested one at a time</td></tr>
+<tr><td>Client side</td><td>Approvals and developer tasks open for 1 to 3 weeks (section 7)</td><td>Fixes wait; tests start late</td><td>One weekly decision call or a fixed reply day; your developer takes the tag and checkout items</td></tr>
+<tr><td>Our side</td><td>Meta drafts are visible only to the person who made them; 20 hours a week covers ads, tracking and reporting</td><td>Checks before launch take an extra round</td><td>Publish drafts switched off for review; agree priorities each week so hours go to the funnel first</td></tr>
+</table></div>
+
+<h3 style="margin:22px 0 8px;font-size:16px">9. Options for Meta under the health restriction</h3>
+<div class="card scroll"><table>
+<tr><th>Option</th><th>What it does</th><th>Limits</th></tr>
+<tr><td>Category review</td><td>If Meta accepts it, checkout and purchase optimization comes back</td><td>Meta decides; the last review was rejected. Can't be planned around</td></tr>
+<tr><td>Optimize for a start-of-questionnaire event</td><td>The "start consultation" click on the landing page fires on a general page with no health details. A custom conversion on it can teach Meta who starts the questionnaire</td><td>Meta may restrict it too. Check in Events Manager that it arrives and is allowed before spending on it</td></tr>
+<tr><td>Checkout-page test (your draft)</td><td>Aims Meta at people who reach checkout</td><td>Ad tags are off the checkout page, so this event may never reach Meta and the ad set can't learn. Check on day 3; stop if it shows no results</td></tr>
+<tr><td>Server-side tracking with a BAA</td><td>Sends order value only, from the server, under a signed agreement</td><td>Doesn't lift Meta's restriction. Its main value is Google Ads tracking with a BAA</td></tr>
+<tr><td>Better site conversion</td><td>More of today's cheap visits become starts and orders, whatever Meta allows</td><td>Needs your approval and clinician sign-off on questionnaire changes</td></tr>
+<tr><td>Move part of the budget to Google Search</td><td>Search reaches people already looking for treatment, and Google allows purchase tracking for certified advertisers</td><td>Waits on the ad appeal; cost per click will be higher than Meta</td></tr>
+</table></div>
+
+<h3 style="margin:22px 0 8px;font-size:16px">10. Website structure: a low-cost proposal</h3>
+<div class="card"><p style="margin-top:0">The funnel data points at the site as much as the ads. If you agree, I'll send a short proposal for changes inside the current Divi theme, with no rebuild. Starting points:</p><ul>
+<li>One landing page per product with one clear "start" button, and the price range shown near the top.</li>
+<li>Questionnaire opens on the first medical question, with a progress bar and a note on how long it takes.</li>
+<li>Name, date of birth, email and phone asked once, at the end, and reused at checkout.</li>
+<li>Result page shows the medicine and price the ad promised, with one checkout button.</li>
+<li>Trust signals where people decide: LegitScript seal, licensed providers, refund promise.</li>
+</ul><p class="note">Each change ships behind an A/B split where possible and is judged on the funnel counter. Medical questions stay as your clinicians require; only order and presentation change unless they approve.</p></div>
+
+<h3 style="margin:22px 0 8px;font-size:16px">11. What could still go wrong</h3>
+<div class="card scroll"><table>
+<tr><th>Risk</th><th>Why it could happen</th><th>What we do</th></tr>
+<tr><td>The A/B test reads noise</td><td>About 90 ED questionnaire starts a week, split in two. Order-level differences won't show for months</td><td>Judge only early steps (welcome screen, first questions, contact step) at first; keep each test running at least 2 weeks</td></tr>
+<tr><td>The checkout test spends without learning</td><td>The checkout event may not reach Meta</td><td>Day-3 check in Events Manager; stop if no events</td></tr>
+<tr><td>Google keeps the block</td><td>Drug names on the landing pages trigger the restricted terms policy</td><td>Google-only landing pages without medicine names, ready to build if the appeal fails</td></tr>
+<tr><td>Meta tightens further</td><td>Meta can move a site to full restriction, which stops even page-view optimization in a region</td><td>Keep Google ready as a second channel; keep tags off health pages</td></tr>
+<tr><td>Shorter questionnaire raises clinical or legal risk</td><td>Questions moved or removed without review</td><td>Clinician and legal sign-off on every questionnaire change</td></tr>
+<tr><td>Holiday weeks distort results</td><td>Late December traffic and response differ, and platform reviews slow down</td><td>Compare like-for-like days; don't stop a test on holiday numbers alone</td></tr>
+<tr><td>Revenue leaks after the sale</td><td>Card declines on renewals (Anthony Hayes) and payment failures (about 14% of orders)</td><td>Retry message is live; follow up declined renewals by email with no health details</td></tr>
+<tr><td>Decisions stall</td><td>Open items wait for approval</td><td>A fixed weekly decision slot; anything not decided moves to the next week's list with its cost</td></tr>
+</table></div>
+
+<h3 style="margin:22px 0 8px;font-size:16px">12. Plan for weeks 5 to 8</h3>
+<div class="card scroll"><table>
+<tr><th>Week</th><th>Wasim</th><th>Your team</th><th>Decision needed</th></tr>
+<tr><td>Week 5 (21 to 25 Dec)</td><td>Check and launch the A/B campaigns; day-3 check of the checkout test; follow the Google appeal; mark "start consultation" as a conversion; send the website proposal</td><td>Publish drafts switched off; iPhone test incl. birth control A and B; "Submit" to "Continue" in version B</td><td>Birth control stop rule; price ads</td></tr>
+<tr><td>Week 6</td><td>First read of A/B early steps; next test set up; Google ad strength and sitelinks; launch Google if approved</td><td>Developer: tags on health pages, checkout fields</td><td>BAA vendor: Stape custom plan or Ours Privacy</td></tr>
+<tr><td>Week 7</td><td>Keep the winning version; test result page that matches the ad; server-side tracking setup with the chosen vendor</td><td>Result page and wording fixes; clinician review of questionnaire changes</td><td>Website structure proposal</td></tr>
+<tr><td>Week 8</td><td>Landing page copy test; review cost per paid order by channel; budget split between Meta and Google</td><td>Sign the BAA</td><td>Budget for January</td></tr>
+</table><p class="note">Success measure for these four weeks: more people past the welcome screen and the contact step, more questionnaire completions per 100 landing page views, and paid orders tied to a campaign.</p></div>
 </section>
 
 <section id="week3" class="wk">
