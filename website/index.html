@@ -38,7 +38,7 @@ ul,ol{padding-left:22px} li{margin:6px 0}
 <a href="#reminders">9. Reminders to finish checkout</a>
 <a href="#ai">10. AI across the funnel</a>
 <a href="#direction">11. Look and feel: pick a direction</a>
-<a href="#build">12. How we build it</a>
+<a href="#build">12. How we build it and how your team runs it</a>
 <a href="#timeline">13. Timeline</a>
 <a href="#limits">14. What it can and cannot do for paid ads</a>
 </div>
@@ -235,9 +235,55 @@ ul,ol{padding-left:22px} li{margin:6px 0}
 <li><a href="https://land-book.com/?industry=medical">Land-book medical gallery</a>: more medical sites to browse</li>
 </ul>
 
-<h2 id="build">12. How we build it</h2>
-<p>We plan to build the new site with AI-assisted coding (vibe coding). It is faster and cheaper than a full custom build, and new pages and A/B tests can go live within hours.</p>
-<div class="note"><b>Disclaimer:</b> AI-assisted code still needs review. Every page goes to you before it goes live, and we run a compliance and mobile check on each one. Checkout, payments and the questionnaire logic stay on the current WordPress and Stripe setup until we test the new version together and you approve the switch. Hosting, security updates and backups need an agreed owner once the new pages are live.</div>
+<h2 id="build">12. How we build it and how your team runs it</h2>
+<p>We plan to build the new pages with AI-assisted coding (vibe coding). It is faster and cheaper than a full custom build, and new pages and A/B tests can go live within hours.</p>
+
+<h3>Where the new site lives</h3>
+<div class="scroll"><table>
+<tr><th></th><th>Option A: inside your current WordPress (recommended)</th><th>Option B: separate landing pages on Vercel</th></tr>
+<tr><td>How it works</td><td>We build the pages with AI, then load them into WordPress as page templates. Questionnaire, checkout, WooCommerce, Stripe and FluentCRM stay exactly where they are.</td><td>Landing pages run on a separate host and link into the WordPress questionnaire. No forms or health answers on Vercel.</td></tr>
+<tr><td>Who can edit</td><td>Your team edits text, prices, FAQs and images in the normal WordPress editor. New ad pages are made by duplicating a template.</td><td>Text changes need us (or a code tool), unless we add a content editor, which adds cost and setup.</td></tr>
+<tr><td>CRM</td><td>FluentCRM keeps working with no new connection. Questionnaire starts, orders and reminders all stay in one place.</td><td>Same, because all forms stay on WordPress. Only page views happen on Vercel.</td></tr>
+<tr><td>Speed of changes</td><td>Fast</td><td>Fastest, and the easiest for A/B tests</td></tr>
+<tr><td>Extra hosting cost</td><td>None (your current hosting)</td><td>Vercel Pro is $20 a month per editing seat. A HIPAA BAA there is a $350 a month add-on, needed only if health data ever touches those pages.</td></tr>
+</table></div>
+<p>We recommend Option A. It keeps one system, one login and one CRM, so nothing about how your team works today gets more complicated.</p>
+
+<h3>How your team manages it day to day</h3>
+<ul>
+<li>Text, prices, FAQs, reviews and images: edited in WordPress by your team, as today.</li>
+<li>New page for a new ad: duplicate the template and change the headline, image and offer.</li>
+<li>Bigger changes, new sections and A/B tests: we make them with AI, you approve before they go live.</li>
+<li>Handover: a short written guide and screen recordings for each template, so anyone on your team can make routine edits.</li>
+<li>Backups and updates: stay with your current WordPress hosting and plugin updates. We take a full backup before each release.</li>
+</ul>
+
+<h3>CRM: keep it simple</h3>
+<p>The site already uses FluentCRM for the "Your order is saved" email. We keep FluentCRM as the one CRM and build on it:</p>
+<ul>
+<li>The three reminder emails run as one FluentCRM automation, stopped automatically when an order is placed.</li>
+<li>Tags for the stage each person reached (started questionnaire, finished, reached checkout, ordered), so you can see where each contact stopped.</li>
+<li>No product or condition names in tags or email subject lines, so nothing sensitive shows in an inbox preview.</li>
+<li>If you later want a larger CRM (for example for a sales or support team), FluentCRM can send contacts to it by webhook. We would only do that with a BAA in place on the other side.</li>
+</ul>
+
+<h3>Investment on your side, apart from my service fee</h3>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Needed for</th><th>Cost</th></tr>
+<tr><td>Your team's time</td><td>Choosing the direction, reviewing pages, approving wording</td><td>About 2 to 3 hours a week during the build</td></tr>
+<tr><td>Pharmacist and provider photos and short bios</td><td>Trust section on every treatment page</td><td>Your photos, or a simple photo session</td></tr>
+<tr><td>Legal review of the money statement, pharmacy wording and reminder texts</td><td>Fix list and new pages</td><td>Your lawyer's time</td></tr>
+<tr><td>Hosting</td><td>New pages</td><td>Option A: no change. Option B: Vercel Pro $20 a month per editing seat</td></tr>
+<tr><td>FluentCRM Pro</td><td>Reminder automation</td><td>Already in use on the site. If the license lapses, a single-site license is listed at $129 a year</td></tr>
+<tr><td>Trustpilot</td><td>Reviews on pages</td><td>The free plan includes a basic review widget. Larger review carousels need a paid plan (price on Trustpilot's plans page)</td></tr>
+<tr><td>Licensed images</td><td>New look and feel</td><td>Stock image license or your own photos</td></tr>
+<tr><td>Optional: text reminders</td><td>Opted-in SMS reminders</td><td>A provider that signs a BAA; quote to get</td></tr>
+<tr><td>Optional: AI questionnaire agent (for example ElevenLabs)</td><td>Conversational questionnaire</td><td>BAA only on the enterprise plan; quote to get</td></tr>
+<tr><td>Optional: server-side tracking (Stape)</td><td>Compliant conversion tracking</td><td>BAA needs Stape's custom annual plan plus an extra charge; quote from Stape sales</td></tr>
+</table></div>
+<p class="small">The site rebuild itself (Option A) needs no new paid tools. The optional items each come with their own quote and your approval before anything is bought.</p>
+
+<div class="note"><b>Disclaimer:</b> AI-assisted code still needs review. Every page goes to you before it goes live, and we run a compliance and mobile check on each one. Checkout, payments and the questionnaire logic stay on the current WordPress and Stripe setup until we test any change together and you approve it.</div>
 
 <h2 id="timeline">13. Timeline</h2>
 <p>At the agreed 20 hours a week. Dates assume you pick the reference sites before 4 January and approve each step within two working days.</p>
