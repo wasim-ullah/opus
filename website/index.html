@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpusMeds: website audit and redesign plan</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDF6E3;color:#1A1A2E;font:16px/1.6 Arial,Helvetica,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:40px 22px 80px}
+h1,h2,h3{font-family:'PT Serif',Georgia,serif;color:#033A35;line-height:1.2}
+h1{font-size:34px;margin:0 0 6px} h2{font-size:25px;margin:46px 0 10px;border-top:1px solid #E9DFC6;padding-top:26px} h3{font-size:19px;margin:26px 0 6px}
+.sub{color:#5a6a64;margin:0 0 20px}
+.note{background:#fff;border-left:4px solid #C2A57B;padding:14px 18px;border-radius:6px;margin:14px 0}
+a{color:#033A35;word-break:break-word}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px} td,th{border:1px solid #E9DFC6;padding:9px 11px;text-align:left;vertical-align:top} th{background:#E9DFC6}
+ul,ol{padding-left:22px} li{margin:6px 0}
+.small{font-size:14px;color:#5a6a64}
+.toc{background:#fff;border-radius:10px;padding:14px 20px;columns:2;column-gap:30px;font-size:15px}
+.toc a{display:block;margin:3px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:#fff;border-radius:10px;padding:16px 20px}
+.card h3{margin-top:0}
+@media(max-width:640px){.toc{columns:1}.grid{grid-template-columns:1fr}h1{font-size:28px}}
+</style></head><body><main>
+<p class="small"><a href="/">Back to the main dashboard</a></p>
+<h1>Website audit and redesign plan</h1>
+<p class="sub">Prepared by Wasim Ullah on 22 December 2026. Covers every page in the opusmeds.com sitemap (33 pages and 76 products), the ad landing pages, checkout, emails, and the ED and birth control pages and Meta ads of Hims and Hers, Ro and Nurx. Nothing on the live site was changed.</p>
+
+<div class="note"><b>In short:</b> since the new Meta campaigns started on 21 December, 77 people reached checkout and 1 paid. The new questionnaire versions finish at 27% to 50% against about 5% for the current one, so the ads and the new questionnaire work. People drop at the website pages and at payment. We propose a shorter version of what Hims, Ro and Nurx do: each ad lands on a page built for it, trust signals sit next to the button, and the questionnaire starts right there. The ad pages can be live around 22 January and the full site around 5 February.</div>
+
+<div class="toc">
+<a href="#fix">1. Fix now (this week)</a>
+<a href="#competitors">2. Top 3 competitors</a>
+<a href="#ads">3. Competitor ads on Meta and where they land</a>
+<a href="#missing">4. What is missing and what the new structure fixes</a>
+<a href="#keep">5. What the redesign must keep</a>
+<a href="#pages">6. Page by page</a>
+<a href="#structure">7. Proposed site structure</a>
+<a href="#trust">8. Trust signals: industry norms</a>
+<a href="#reminders">9. Reminders to finish checkout</a>
+<a href="#ai">10. AI-assisted conversion</a>
+<a href="#direction">11. Look and feel: pick a direction</a>
+<a href="#build">12. How we build it</a>
+<a href="#timeline">13. Timeline</a>
+<a href="#limits">14. What it can and cannot do for paid ads</a>
+</div>
+
+<h2 id="fix">1. Fix now (this week)</h2>
+<p>These are mistakes or risks on the current site. They don't need the redesign.</p>
+<ol>
+<li><b>The Google ad pages do not exist.</b> opusmeds.com/ed-treatment/online and opusmeds.com/birth-control/online both show "Page Not Found". Even after Google approves the ads, they would send people to an error page. Build these two pages without drug or brand names, or point the ads to /sexual-health-home/ and /birth-control/ once those are cleaned.</li>
+<li><b>Drug and brand names on the ad landing pages.</b> The ED page names sildenafil, tadalafil, Viagra and Cialis. The birth control page names more than 15 pill brands. Google blocks ads that land on these pages. Move named treatments to the catalog and to the step after the questionnaire.</li>
+<li><b>Two money messages that disagree.</b> Landing pages say "free consultation". Checkout says the card is charged today and refunded "including the consultation fee" if not approved. Pick one true statement and use it everywhere.</li>
+<li><b>A Gmail address at checkout and on Our Company</b> (opusmeds@gmail.com). Use customerservice@opusmeds.com everywhere.</li>
+<li><b>"FDA-regulated pharmacy" on landing pages against "state-licensed pharmacy" in the footer.</b> Confirm the correct wording with your lawyer and use only that. The ED FAQ also has a typo: "We are and work with FDA-regulated pharmacies".</li>
+<li><b>Product pages show "Reviews (0)".</b> Hide the tab until there are reviews, or show the Trustpilot reviews you already collect.</li>
+<li><b>Men's and women's mode gets mixed up.</b> The home page opened the women's catalog, and an ED product page opened in women's mode.</li>
+<li><b>Sales wording on prescription products:</b> a "SALE!" badge on a prescription cream, and lifestyle lines on antidepressants. LegitScript, Google and Meta all check for this.</li>
+<li><b>Checkout lists all 50 states</b> while OpusMeds serves New York and Florida. Out-of-state orders stay open, but add a short note before payment that we will contact them before anything is charged or shipped.</li>
+</ol>
+
+<h2 id="competitors">2. Top 3 competitors</h2>
+<div class="scroll"><table>
+<tr><th>Brand</th><th>Website</th><th>Closest to OpusMeds on</th></tr>
+<tr><td>Hims and Hers</td><td><a href="https://www.hims.com">hims.com</a> (men), <a href="https://www.forhers.com">forhers.com</a> (women)</td><td>ED: free online assessment, no insurance needed, free shipping</td></tr>
+<tr><td>Ro</td><td><a href="https://ro.co">ro.co</a></td><td>ED: 100% online, discreet shipping, generics, named medical experts</td></tr>
+<tr><td>Nurx</td><td><a href="https://www.nurx.com/birthcontrol/">nurx.com</a></td><td>Birth control: 50+ types, pill, patch, ring or shot, refills and free shipping</td></tr>
+</table></div>
+<p class="small">Wisp (<a href="https://hellowisp.com">hellowisp.com</a>) is a fourth option for birth control, at the low-price end.</p>
+
+<h2 id="ads">3. Competitor ads on Meta and where they land</h2>
+<p>Taken from the Meta Ad Library (US, active ads) on 22 December 2026. Ads that run for a long time are usually the ones that perform, because advertisers switch off losing ads quickly. The Ad Library only shows start dates and whether an ad is still live, so run length is a signal, not proof of results.</p>
+<div class="scroll"><table>
+<tr><th>Brand</th><th>Ad (Ad Library link)</th><th>Running since</th><th>Landing page</th></tr>
+<tr><td>Nurx</td><td><a href="https://www.facebook.com/ads/library/?id=1621352052901486">Birth control, discreet packaging, automatic refills (video)</a></td><td>14 Sep 2026</td><td><a href="https://www.nurx.com/birthcontrol/">nurx.com/birthcontrol/</a></td></tr>
+<tr><td>Nurx</td><td><a href="https://www.facebook.com/ads/library/?id=2228918797891910">Order birth control in the app, from $15 without insurance</a></td><td>14 Sep 2026</td><td><a href="https://www.nurx.com/birthcontrol/">nurx.com/birthcontrol/</a></td></tr>
+<tr><td>Nurx</td><td><a href="https://www.facebook.com/ads/library/?id=1187591537092228">Birth control ad</a></td><td>25 Nov 2026</td><td><a href="https://www.nurx.com/birthcontrol/">nurx.com/birthcontrol/</a></td></tr>
+<tr><td>Nurx</td><td><a href="https://www.facebook.com/ads/library/?id=1436886435095367">Quiz ad</a></td><td>1 Dec 2026</td><td><a href="https://new.nurx.com/quiz">new.nurx.com/quiz</a></td></tr>
+<tr><td>Ro</td><td><a href="https://www.facebook.com/ads/library/?id=1107994538586860">Ro Sparks, faster than Viagra</a></td><td>1 Oct 2026</td><td><a href="https://ro.co/safety-info/ro-sparks/">ro.co/safety-info/ro-sparks/</a> (the ad's safety link; the offer goes to the quiz)</td></tr>
+<tr><td>Ro</td><td><a href="https://www.facebook.com/ads/library/?id=2343082809567180">Ro Sparks</a></td><td>10 Nov 2026</td><td><a href="https://ro.co/ed-rsl-quiz/megan-fox/">ro.co/ed-rsl-quiz/megan-fox/</a></td></tr>
+<tr><td>Ro</td><td><a href="https://www.facebook.com/ads/library/?id=1457128353229802">Rx treatment options 100% online</a></td><td>29 Nov 2026</td><td><a href="https://ro.co/ed-rsl-quiz/4/">ro.co/ed-rsl-quiz/4/</a></td></tr>
+<tr><td>Hims</td><td><a href="https://www.facebook.com/ads/library/?id=2521064814970716">Tadalafil and sildenafil video</a></td><td>29 Oct 2026</td><td><a href="https://www.hims.com/lp/consult-start-ed-3-in-1-pill-refresh">hims.com/lp/consult-start-ed-3-in-1-pill-refresh</a></td></tr>
+<tr><td>Hims</td><td><a href="https://www.facebook.com/ads/library/?id=2951268295266218">Sex Rx</a></td><td>10 Nov 2026</td><td><a href="https://www.hims.com/lp/consult-start-sex-rx">hims.com/lp/consult-start-sex-rx</a></td></tr>
+<tr><td>Hims</td><td><a href="https://www.facebook.com/ads/library/?id=1169363052318982">Hard Mints</a></td><td>10 Nov 2026</td><td><a href="https://www.hims.com/lp/consult-start-ed-hard-mints-refresh">hims.com/lp/consult-start-ed-hard-mints-refresh</a></td></tr>
+<tr><td>Hims</td><td><a href="https://www.facebook.com/ads/library/?id=2148979155707948">Holiday offer, free online consultation</a></td><td>16 Nov 2026</td><td><a href="https://www.hims.com/lp/consult-start-qn-mbg-dlp-holiday-refresh">hims.com/lp/consult-start-qn-mbg-dlp-holiday-refresh</a></td></tr>
+</table></div>
+<p>The longest-running ED ads in the search come from review sites, not the brands: <a href="https://www.facebook.com/ads/library/?id=1104782638335709">Online Rx Reviews</a> since 20 May 2025 and <a href="https://www.facebook.com/ads/library/?id=1763084365139290">Trusted By Men</a> since 23 May 2026. They send people to a "we tested the top ED treatments" article first. OpusMeds could test that format later, with care on claims.</p>
+<h3>What the brands do with their ad traffic</h3>
+<ul>
+<li>Hims and Ro send each ad to a page built for it. The page names (consult-start, ed-rsl-quiz) show the visitor starts the consultation or quiz on that page.</li>
+<li>Nurx sends birth control ads to its birth control page, and its newer ads go straight to a quiz.</li>
+<li>None of them send ad traffic to a catalog or a home page.</li>
+<li>Hims and Ro name the drugs in their ads. Meta allows this for certified prescription advertisers. OpusMeds' pixel is classed as health, so its ads and landing pages stay free of drug names.</li>
+</ul>
+
+<h2 id="missing">4. What is missing today and what the new structure fixes</h2>
+<div class="scroll"><table>
+<tr><th>Missing today</th><th>Effect on paid traffic</th><th>What the new structure does</th></tr>
+<tr><td>Google ad landing pages show Page Not Found</td><td>Google traffic cannot convert even after approval</td><td>One page per treatment, built for the ad, no drug names</td></tr>
+<tr><td>Ad visitors land on pages with catalog links and a men or women mode that can be wrong</td><td>People wander into the shop and leave</td><td>Ad-matched page with one button into the questionnaire, the way Hims and Ro do it</td></tr>
+<tr><td>The questionnaire on the ED checkout test still opens with a welcome screen and asks for contact details early</td><td>About 5% finish, against 27% to 50% on the new versions (small sample)</td><td>The winning A or B pattern on every questionnaire</td></tr>
+<tr><td>No reviews shown anywhere</td><td>Low trust for a first purchase</td><td>Trustpilot reviews next to the start button and at checkout</td></tr>
+<tr><td>No named pharmacist or provider on the pages ads use</td><td>Visitors cannot see who is behind the service</td><td>Short profile of the pharmacist founders and the provider group</td></tr>
+<tr><td>LegitScript seal is small and only on the ED page</td><td>Proof of legitimacy goes unseen</td><td>Seal in the trust bar on every page, linked to verification</td></tr>
+<tr><td>No state availability on landing pages</td><td>Out-of-state visitors find out at checkout</td><td>"Serving New York and Florida" near the top</td></tr>
+<tr><td>"Free consultation" against "refunded including the consultation fee"</td><td>Doubt at the moment of paying</td><td>One money statement everywhere: not approved, you pay nothing</td></tr>
+<tr><td>Gmail address at checkout</td><td>Looks unsafe at the moment of paying</td><td>Branded email and phone at checkout</td></tr>
+<tr><td>Long checkout with order notes and a long terms block</td><td>Drop-off at payment</td><td>Short checkout, terms in two lines with a link</td></tr>
+<tr><td>One reminder email for people who stop</td><td>Most starters are never contacted again</td><td>Three reminder emails, plus texts for people who opt in</td></tr>
+<tr><td>No safety information link on landing pages</td><td>Ad review and LegitScript risk</td><td>Safety link on every treatment page</td></tr>
+<tr><td>Emojis, "SALE!" badges, shop-style product grid</td><td>Looks cheap and trips ad policy checks</td><td>New look and feel in the direction you pick</td></tr>
+</table></div>
+
+<h2 id="keep">5. What the redesign must keep</h2>
+<p>Every item below is on the site today and carries over.</p>
+<h3>Legal and compliance content</h3>
+<div class="scroll"><table>
+<tr><th>Item</th><th>Where it is today</th><th>Where it goes</th></tr>
+<tr><td>Privacy Policy, Notice of Privacy Practices, Telehealth Consent, Terms and Conditions</td><td>Footer</td><td>Footer, and linked next to the questionnaire start and the checkout button</td></tr>
+<tr><td>Shipping Policy, Return and Refund Policy</td><td>Footer</td><td>Footer, and a one-line summary at checkout</td></tr>
+<tr><td>Company statement (OpusMeds LLC and South Station Pharmacy under common ownership, independent providers)</td><td>Footer</td><td>Footer, same wording</td></tr>
+<tr><td>Address, phone, support email</td><td>Footer, checkout, Our Company</td><td>Header (phone), footer, checkout, contact page</td></tr>
+<tr><td>"Prescriptions at the discretion of licensed providers" and "not medical advice"</td><td>Landing page footers</td><td>Every treatment page footer</td></tr>
+<tr><td>Audio-visual visit may be required in some states</td><td>ED hero and FAQ</td><td>Treatment pages, in the FAQ and near the start button</td></tr>
+<tr><td>Charge, refund and "payment does not guarantee a prescription" terms</td><td>Checkout</td><td>Checkout, and a short version on treatment pages</td></tr>
+<tr><td>Subscription terms (renewal date, cancel any time)</td><td>Checkout, product cards</td><td>Product cards, checkout, account page</td></tr>
+<tr><td>Stripe secure payment note</td><td>Checkout</td><td>Beside the card field</td></tr>
+<tr><td>LegitScript seal</td><td>Small, ED hero only</td><td>Trust bar on every page, linked to verification</td></tr>
+</table></div>
+<h3>Pages and features</h3>
+<div class="scroll"><table>
+<tr><th>Area</th><th>Pages today</th><th>Redesign</th></tr>
+<tr><td>Home</td><td>/ (routes to men or women home), /women-home/</td><td>One home page with a Men or Women choice, no product grid</td></tr>
+<tr><td>Treatment homes</td><td>/sexual-health-home/, /birth-control/, /pain-relief-home/, /skin-care-home/, /peptide-therapy/</td><td>One pattern for each: offer, trust bar, how it works, treatments, what you pay, reviews, FAQ</td></tr>
+<tr><td>Questionnaires</td><td>Mini and full surveys for sexual health, cycle control, hair regrowth, weight loss, pain relief, peptides, mental health, skin and everyday health (18 pages)</td><td>Keep all; apply the winning A or B pattern to each, one at a time</td></tr>
+<tr><td>Catalog</td><td>/shop/ and 76 product pages in 9 categories</td><td>Keep, with plain descriptions, real reviews and a safety link on each prescription product</td></tr>
+<tr><td>Account</td><td>My Account, order tracking</td><td>Keep; add refill dates, pause and cancel in one place</td></tr>
+<tr><td>Company</td><td>/our-company/</td><td>Keep, and bring the founder story onto treatment pages</td></tr>
+<tr><td>Contact</td><td>/contact-us/</td><td>Keep; add hours and expected reply time</td></tr>
+<tr><td>Blog</td><td>Posts from October</td><td>Keep for search; each post gets an author and medical reviewer line</td></tr>
+<tr><td>Waitlist</td><td>/waitlist-thank-you/</td><td>Keep for out-of-state visitors</td></tr>
+<tr><td>Emails</td><td>Order received, order shipped, "Your order is saved", Trustpilot invites</td><td>Keep and extend (section 9)</td></tr>
+<tr><td>Newsletter sign-up</td><td>Footer</td><td>Keep, with a consent line</td></tr>
+</table></div>
+
+<h2 id="pages">6. Page by page</h2>
+<div class="grid">
+<div class="card"><h3>Header and navigation</h3><p>Today the announcement bar scrolls the same lines over and over and the menu changes with men's or women's mode. New: a slim fixed header with Men's health, Women's health, All treatments, How it works, FAQ, phone, Sign in and a "Start my visit" button. Keep the gold logo. One announcement line: free discreet shipping and the LegitScript seal.</p></div>
+<div class="card"><h3>Home page</h3><p>Today it is a long product grid of 9 categories with "Add to cart" on prescription items. New: no product grid. Men or Women choice, trust bar, the two main treatments with prices, how it works, reviews, founder note, FAQ, then links to other treatments.</p></div>
+<div class="card"><h3>ED landing page</h3><p>Already good: dark green and gold, three steps, prices, auto-refill, messaging, same-day review, a full FAQ. Change: no drug or brand names, drawn icons in place of emojis, a bigger LegitScript seal, reviews, a pharmacist or provider profile, "Serving NY and FL", one money statement, and "Browse all options" opens the men's catalog only.</p></div>
+<div class="card"><h3>Birth control landing page</h3><p>Same strengths and same changes. Remove the 15+ pill brand names; keep pill types (combined, extended cycle, mini pill) with "From $25/month". The "97% effective" figure needs a source line or should come off.</p></div>
+<div class="card"><h3>Product pages</h3><p>"Start my visit" in place of "Add to cart" where a prescription is needed, the safety content as a visible link, no "SALE!" on prescription items, and empty reviews hidden.</p></div>
+<div class="card"><h3>Questionnaire</h3><p>The A/B test shows removing the welcome screen and asking contact details last both help. Next: progress bar, a save-and-return email link, and one privacy line on each screen.</p></div>
+<div class="card"><h3>Checkout</h3><p>Order summary on top with what happens next, "Not approved? You pay nothing" next to the button, fewer fields, no order notes, branded email and phone, terms in two lines with a link, and the state note.</p></div>
+<div class="card"><h3>Our Company and footer</h3><p>The pharmacist-founder story is the strongest trust content on the site and few people see it. Use a short version on every treatment page. Replace the Gmail address. Footer keeps everything and adds the LegitScript seal and payment logos.</p></div>
+<div class="card"><h3>Other treatment homes</h3><p>Pain, skin, peptides, weight loss, hair and mental health get the same template once the two main pages are done. Ads don't use them, so they come later.</p></div>
+</div>
+
+<h2 id="structure">7. Proposed site structure</h2>
+<div class="grid">
+<div class="card"><h3>Menu</h3><p>Men's health, Women's health, All treatments, How it works, FAQ, Sign in, Start my visit.</p></div>
+<div class="card"><h3>Home page, in order</h3><ol><li>Offer and Men or Women choice</li><li>Trust bar (LegitScript, licensed providers, discreet delivery)</li><li>Main treatments with prices</li><li>How it works</li><li>Reviews</li><li>Founder note</li><li>FAQ</li><li>Other treatments and footer</li></ol></div>
+<div class="card"><h3>ED and birth control landing pages, in order</h3><ol><li>Offer with one "Start my visit" button and "Serving NY and FL"</li><li>Trust bar</li><li>How it works in three steps</li><li>Treatment types and what you pay (no drug names)</li><li>Not approved? You pay nothing</li><li>Reviews and provider profile</li><li>FAQ with safety link</li><li>Final button and legal footer</li></ol></div>
+<div class="card"><h3>Questionnaire and checkout</h3><p>No welcome screen, health questions first, contact details last, progress bar and privacy line. Checkout follows straight on with the order summary, the money statement and a short form.</p></div>
+</div>
+
+<h2 id="trust">8. Trust signals: industry norms and where OpusMeds stands</h2>
+<div class="scroll"><table>
+<tr><th>Signal</th><th>Common practice</th><th>OpusMeds today</th><th>Action</th></tr>
+<tr><td>LegitScript seal, clickable</td><td>Standard for online prescription sellers</td><td>Small seal in ED hero</td><td>Every page, linked to verification</td></tr>
+<tr><td>Named clinicians</td><td>Ro names its board-certified experts</td><td>No names</td><td>Medical director or pharmacist profile</td></tr>
+<tr><td>Reviews with count</td><td>Trustpilot or on-site reviews, with a note when reviewers were compensated</td><td>Collected on Trustpilot, not shown</td><td>Trustpilot widget</td></tr>
+<tr><td>Clear price and what is included</td><td>Monthly price, free visit, free shipping</td><td>Yes</td><td>Keep; fix the money wording</td></tr>
+<tr><td>Safety information per medicine</td><td>Ro links a full safety page from its ED pages and ads</td><td>Safety tab on product pages only</td><td>Safety link on every treatment page</td></tr>
+<tr><td>What happens if not approved</td><td>In FAQs and near the button</td><td>FAQs and checkout</td><td>Near the start button and at payment</td></tr>
+<tr><td>State availability</td><td>Shown early</td><td>Not on landing pages</td><td>"Serving New York and Florida"</td></tr>
+<tr><td>Ongoing care</td><td>Unlimited follow-ups</td><td>"Unlimited messaging"</td><td>Keep</td></tr>
+<tr><td>Privacy and HIPAA line</td><td>Near forms</td><td>Footer links only</td><td>One line at questionnaire start and checkout</td></tr>
+<tr><td>Real contact details</td><td>Phone, branded email, hours</td><td>Gmail at checkout</td><td>Branded email everywhere, add hours</td></tr>
+<tr><td>Founder or company story</td><td>Common</td><td>Our Company page only</td><td>On treatment pages</td></tr>
+<tr><td>Insurance, HSA and FSA</td><td>Nurx and Wisp mention them</td><td>FAQ says insurance usually not covered</td><td>Add HSA/FSA if the payment setup allows it</td></tr>
+<tr><td>Press logos</td><td>Only if real</td><td>None</td><td>Add none until there is real coverage</td></tr>
+</table></div>
+
+<h2 id="reminders">9. Reminders to finish the questionnaire or checkout</h2>
+<p>Today there is one "Your order is saved" email from FluentCRM. Proposed sequence for people who start but don't pay:</p>
+<ul>
+<li>Email 1 after 1 hour: the saved-order email you have now.</li>
+<li>Email 2 after 24 hours: answers the usual worry (not approved, you pay nothing; plain packaging; a real person to reply to).</li>
+<li>Email 3 after 72 hours: last reminder, with the phone number.</li>
+<li>Text messages: only for people who tick a separate opt-in box, through a provider that signs a BAA. Texts never name the treatment or condition: "Your OpusMeds visit is saved. Finish here: link".</li>
+<li>WhatsApp: possible later. WhatsApp is owned by Meta and messages pass through Meta, so only with your lawyer's agreement, with opt-in and the same neutral wording.</li>
+</ul>
+<p>All reminders stop as soon as the order is placed.</p>
+
+<h2 id="ai">10. AI-assisted conversion</h2>
+<div class="scroll"><table>
+<tr><th>Feature</th><th>What it does</th><th>Condition</th></tr>
+<tr><td>Chat assistant on treatment pages and checkout</td><td>Answers price, refund, shipping, privacy, state and review-process questions; passes medical questions to the care team</td><td>Vendor signs a BAA; no medical advice; chat content never goes to ad platforms</td></tr>
+<tr><td>Card hold until approval</td><td>Holds the card instead of charging it, so "you pay nothing if not approved" is literally true</td><td>Check Stripe settings and the pharmacy's timing</td></tr>
+<tr><td>AI-built A/B tests</td><td>AI drafts page and copy variants; each gets part of the traffic; results come from orders</td><td>You approve every variant before it goes live</td></tr>
+<tr><td>Compliance check</td><td>Scans pages and ads for drug names, brand names and wording Google, Meta or LegitScript reject</td><td>Runs before every change goes live</td></tr>
+<tr><td>Ad-matched pages</td><td>Each ad gets a page with the same headline, picture and offer</td><td>Same compliance check</td></tr>
+<tr><td>Refill reminders</td><td>Email, or text with opt-in, before a refill is due</td><td>Neutral wording</td></tr>
+</table></div>
+
+<h2 id="direction">11. Look and feel: pick a direction</h2>
+<p>We will model the new site on the big players in this space as a shorter version of their sites, and redo the look and feel so it reads as a medical brand and not a shop. Please pick 2 or 3 of these as the direction:</p>
+<ul>
+<li><a href="https://www.nurx.com">nurx.com</a>: plain, clinical, women-focused</li>
+<li><a href="https://www.hims.com">hims.com</a> and <a href="https://www.forhers.com">forhers.com</a>: bold photos, simple offers</li>
+<li><a href="https://ro.co">ro.co</a>: clinical trust, named experts</li>
+<li><a href="https://hellowisp.com">hellowisp.com</a>: bright, playful birth control brand</li>
+<li><a href="https://www.huhealth.co">huhealth.co</a>: calm, premium wellness look</li>
+<li><a href="https://land-book.com/websites/97805-welloraa-i-framer-e-commerce-template">Welloraa template</a>: soft wellness store layout</li>
+<li><a href="https://land-book.com/?industry=medical">Land-book medical gallery</a>: more medical sites to browse</li>
+</ul>
+
+<h2 id="build">12. How we build it</h2>
+<p>We plan to build the new site with AI-assisted coding (vibe coding). It is faster and cheaper than a full custom build, and new pages and A/B tests can go live within hours.</p>
+<div class="note"><b>Disclaimer:</b> AI-assisted code still needs review. Every page goes to you before it goes live, and we run a compliance and mobile check on each one. Checkout, payments and the questionnaire logic stay on the current WordPress and Stripe setup until we test the new version together and you approve the switch. Hosting, security updates and backups need an agreed owner once the new pages are live.</div>
+
+<h2 id="timeline">13. Timeline</h2>
+<p>At the agreed 20 hours a week. Dates assume you pick the reference sites before 4 January and approve each step within two working days.</p>
+<div class="scroll"><table>
+<tr><th>When</th><th>Work</th><th>Your part</th></tr>
+<tr><td>23 to 24 December</td><td>Fix list for the current site (section 1)</td><td>Approve the checkout and money wording</td></tr>
+<tr><td>4 to 8 January</td><td>ED landing page and questionnaire start, on a test address</td><td>Pick 2 or 3 reference sites; send photos and bios</td></tr>
+<tr><td>11 to 15 January</td><td>Birth control landing page, shorter checkout, reminder emails</td><td>Review both pages on phone and desktop</td></tr>
+<tr><td>18 to 22 January</td><td>Compliance check, mobile tests, both pages live for ad traffic as an A/B test against the current pages</td><td>Final approval before any ad points to them</td></tr>
+<tr><td>25 January to 5 February</td><td>Home page, header, product page changes, reviews widget</td><td>Review</td></tr>
+<tr><td>From 8 February</td><td>Other treatment pages, then the AI add-ons one at a time</td><td>Approve each</td></tr>
+</table></div>
+<p>The two pages the ads use can be live in about three weeks of work, and the full site in about five. Holidays and approval delays move these dates.</p>
+
+<h2 id="limits">14. What the new website can and cannot do for paid ads</h2>
+<div class="grid">
+<div class="card"><h3>Likely to improve</h3><p class="small">Each one measured against the current pages.</p><ul>
+<li>The share of ad visitors who start the questionnaire, because each ad lands on a page built for it with one button.</li>
+<li>Questionnaire completion, based on the A/B test so far. The numbers are small and include your own tests, so we will confirm them with more traffic.</li>
+<li>Checkout to order rate, from trust signals at payment, one money statement, a shorter form and reminders.</li>
+<li>The chance Google approves the Search ads, because the pages will exist and carry no drug names. Approval is still Google's decision.</li>
+</ul></div>
+<div class="card"><h3>Will not fix</h3><ul>
+<li>Meta's health data restriction on the pixel, which limits the events Meta can optimize for.</li>
+<li>Google's ruling on the account. Both appeals failed; the new pages give a better case, not a promise.</li>
+<li>Price, provider approval rate and the two-state coverage. These set how many people can buy.</li>
+<li>Budget size. At $75 a day OpusMeds competes with brands that spend far more, and each test needs time to gather enough orders.</li>
+<li>What happens after the order: shipping speed, refills and support replies.</li>
+</ul></div>
+</div>
+<div class="note">We cannot promise a cost per order in advance. We will run the new pages against the current ones and report the cost per order for each on this dashboard.</div>
+
+</main></body></html>
