@@ -36,7 +36,7 @@ ul,ol{padding-left:22px} li{margin:6px 0}
 <a href="#structure">7. Proposed site structure</a>
 <a href="#trust">8. Trust signals: industry norms</a>
 <a href="#reminders">9. Reminders to finish checkout</a>
-<a href="#ai">10. AI-assisted conversion</a>
+<a href="#ai">10. AI across the funnel</a>
 <a href="#direction">11. Look and feel: pick a direction</a>
 <a href="#build">12. How we build it</a>
 <a href="#timeline">13. Timeline</a>
@@ -191,14 +191,35 @@ ul,ol{padding-left:22px} li{margin:6px 0}
 </ul>
 <p>All reminders stop as soon as the order is placed.</p>
 
-<h2 id="ai">10. AI-assisted conversion</h2>
+<h2 id="ai">10. Where AI can lift conversions across the funnel</h2>
+<p>Every stage of the funnel has a place where AI can help. Each one is tested against the current setup before it stays, and nothing that handles health answers goes live without a signed BAA from the vendor.</p>
+<div class="scroll"><table>
+<tr><th>Funnel stage</th><th>Where people drop today</th><th>How AI helps</th><th>Condition</th></tr>
+<tr><td>1. Ads</td><td>Few new creatives, so ads tire quickly</td><td>AI drafts new hooks, images and short videos each week, so we can test more versions for the same budget</td><td>Compliance check on every ad (no drug names, no health claims); you approve before launch</td></tr>
+<tr><td>2. Landing page</td><td>Visitors land on a page that does not match the ad</td><td>AI builds a page for each ad with the same headline, picture and offer, and drafts A/B test versions</td><td>Same compliance check; you approve each version</td></tr>
+<tr><td>3. Questions before starting</td><td>Visitors have questions about price, privacy, refunds or states and leave</td><td>AI chat or voice assistant answers on the page, at any hour, and passes medical questions to the care team</td><td>No medical advice; chat content never goes to ad platforms</td></tr>
+<tr><td>4. Questionnaire</td><td>Most of the drop-off happens here (about 5% finish the current version)</td><td>An AI voice or chat agent that walks the patient through the questions as a conversation and fills in the form for them (see below)</td><td>BAA with the vendor; answers go only into the OpusMeds form</td></tr>
+<tr><td>5. Checkout</td><td>77 people reached checkout since 21 December and 1 paid</td><td>Assistant answers last-minute doubts next to the payment button; card hold so "not approved, you pay nothing" is literally true</td><td>Stripe and pharmacy timing to confirm</td></tr>
+<tr><td>6. People who stop</td><td>Only one reminder email today</td><td>AI writes and tests the reminder emails and picks the best send times</td><td>Neutral wording, no condition named; texts only with opt-in</td></tr>
+<tr><td>7. After the order</td><td>Refills and support questions</td><td>Refill reminders and an assistant for order status, pause and cancel</td><td>Same BAA rules</td></tr>
+<tr><td>8. Reporting</td><td>Weekly numbers are pulled by hand</td><td>AI reads the funnel counts daily and flags drops (for example a page error or a sudden fall in completions)</td><td>Counts only, no patient data</td></tr>
+</table></div>
+
+<h3>Highlight: an AI agent to fill in the questionnaire by conversation</h3>
+<p>The biggest drop is in the questionnaire. A conversational agent such as <a href="https://join.elevenlabs.io/agents/v6">ElevenLabs Agents</a> could let the patient talk or type through the questions instead of facing a long form. The agent asks one question at a time, explains anything unclear and writes the answers into the existing OpusMeds questionnaire, so the provider review stays the same.</p>
+<ul>
+<li>It can be embedded on the website, and it works in 90+ languages with a custom brand voice.</li>
+<li>It can hand over to a person when the patient asks for one.</li>
+<li>ElevenLabs lists its Agents as HIPAA-eligible. A BAA is only available on its enterprise plan, and health data may only be sent with its Zero Retention Mode switched on.</li>
+</ul>
+<div class="note"><b>Before this goes live:</b> a signed BAA (enterprise plan, price to confirm with ElevenLabs), Zero Retention Mode on, provider sign-off that the questions and wording match the current questionnaire, and a test against the normal form. The form stays available for anyone who prefers it. Other vendors offer similar agents, so we would compare two or three on price and BAA terms first.</div>
+
+<h3>Other AI features from the proposal</h3>
 <div class="scroll"><table>
 <tr><th>Feature</th><th>What it does</th><th>Condition</th></tr>
-<tr><td>Chat assistant on treatment pages and checkout</td><td>Answers price, refund, shipping, privacy, state and review-process questions; passes medical questions to the care team</td><td>Vendor signs a BAA; no medical advice; chat content never goes to ad platforms</td></tr>
-<tr><td>Card hold until approval</td><td>Holds the card instead of charging it, so "you pay nothing if not approved" is literally true</td><td>Check Stripe settings and the pharmacy's timing</td></tr>
-<tr><td>AI-built A/B tests</td><td>AI drafts page and copy variants; each gets part of the traffic; results come from orders</td><td>You approve every variant before it goes live</td></tr>
+<tr><td>Card hold until approval</td><td>Holds the card instead of charging it</td><td>Check Stripe settings and pharmacy timing</td></tr>
+<tr><td>AI-built A/B tests</td><td>AI drafts page and copy variants; each gets part of the traffic; results come from orders</td><td>You approve every variant</td></tr>
 <tr><td>Compliance check</td><td>Scans pages and ads for drug names, brand names and wording Google, Meta or LegitScript reject</td><td>Runs before every change goes live</td></tr>
-<tr><td>Ad-matched pages</td><td>Each ad gets a page with the same headline, picture and offer</td><td>Same compliance check</td></tr>
 <tr><td>Refill reminders</td><td>Email, or text with opt-in, before a refill is due</td><td>Neutral wording</td></tr>
 </table></div>
 
