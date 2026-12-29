@@ -16,10 +16,23 @@ a{color:#033A35}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px} td,th{border:1px solid #E9DFC6;padding:9px 11px;text-align:left;vertical-align:top} th{background:#E9DFC6}
 ul{padding-left:22px} li{margin:4px 0}
 .small{font-size:14px;color:#5a6a64}
+.rw{width:100%;border-collapse:collapse;font-size:14.5px}
+.rw td{border-top:1px solid #F1E9D6;padding:6px 8px;vertical-align:top}
+.rw tr:first-child td{border-top:0}
+.rw td.cur{width:50%}
+.rw td.lab{font-size:13px;color:#5a6a64;text-transform:uppercase;letter-spacing:.04em;padding-top:10px}
+.rw textarea{width:100%;box-sizing:border-box;border:1px solid #E9DFC6;border-radius:6px;padding:6px 8px;font:14px Arial,sans-serif;min-height:34px;resize:vertical;background:#FFFDF7}
+.rw textarea:focus{outline:2px solid #C2A57B;background:#fff}
+.colhead{display:grid;grid-template-columns:1fr 1fr;gap:0;font-size:13px;font-weight:700;color:#033A35;padding:0 16px;margin:14px 0 -2px}
+.bar{position:sticky;bottom:0;background:#033A35;color:#fff;padding:12px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.bar button{background:#C2A57B;color:#1A1A2E;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+pre#out{white-space:pre-wrap;background:#fff;border-radius:8px;padding:14px;font-size:14px;display:none}
+@media(max-width:640px){.rw td{display:block;width:auto!important}.rw td.cur{padding-bottom:2px}.colhead{display:none}}
 </style></head><body><main>
 <p class="small"><a href="/">Back to the main dashboard</a> · <a href="/approvals/">Approvals checklist</a></p>
 <h1>New Year offers: ad and page wording, tracking</h1>
 <p class="sub">Prepared by Wasim Ullah on 30 December 2026, for Yair's approval. Both offers are set up in WooCommerce and switched off. Nothing goes live until you approve this wording, the final pages, and a full test order passes on iPhone and Android.</p>
+<div class="note">Want different wording? Type it in the <b>Your rewording</b> box next to any line and leave the rest empty. When you're done, tap <b>Copy my changes</b> at the bottom and paste them into WhatsApp. Nothing here changes the store or the ads.</div>
 <div class="note">Google ads carry no medicine names, in line with the Google landing pages. Meta copy stays general, since Meta limits health ads. Every line that says "free" also shows the $7.99 shipping.</div>
 
 <h2 id="offer1">Offer 1: 50% off the first month</h2>
@@ -107,4 +120,40 @@ ul{padding-left:22px} li{margin:4px 0}
 <li>A photo of the Drug Facts panel on the minoxidil bottle, and the expiration dates.</li>
 <li>Who places the iPhone and Android test orders.</li>
 </ul>
+
+<div class="bar"><span id="count">0 changes</span><button id="copy">Copy my changes</button></div>
+<pre id="out"></pre>
+<script>
+(function(){
+ var saved={}; try{saved=JSON.parse(localStorage.getItem("opus_offer_rw")||"{}");}catch(e){}
+ function save(){try{localStorage.setItem("opus_offer_rw",JSON.stringify(saved));}catch(e){}}
+ var items=[]; var h2="",h3="";
+ document.querySelectorAll("main h2, main h3, main .copy").forEach(function(el){
+  if(el.tagName==="H2"){h2=el.textContent.trim();return;}
+  if(el.tagName==="H3"){h3=el.textContent.trim();return;}
+  if(h2.indexOf("Tracking")===0||h2.indexOf("What we need")===0) return;
+  var t=document.createElement("table"); t.className="rw"; var label="";
+  Array.prototype.slice.call(el.children).forEach(function(p){
+   if(p.classList.contains("label")){label=p.textContent.trim(); var r=t.insertRow(); var c=r.insertCell(); c.colSpan=2; c.className="lab"; c.textContent=label; return;}
+   var id=(h2+"|"+h3+"|"+label+"|"+p.textContent.trim()).slice(0,200);
+   var r=t.insertRow(); var a=r.insertCell(); a.className="cur"; a.innerHTML=p.innerHTML;
+   var b=r.insertCell(); var ta=document.createElement("textarea"); ta.placeholder="Your rewording (optional)"; ta.value=saved[id]||""; b.appendChild(ta);
+   ta.addEventListener("input",function(){ if(ta.value.trim()) saved[id]=ta.value; else delete saved[id]; save(); count(); });
+   items.push({id:id,sec:h2.replace(/^Offer (\d).*/,"Offer $1"),part:h3+(label?" ("+label.toLowerCase()+")":""),orig:p.textContent.trim(),ta:ta});
+  });
+  var head=document.createElement("div"); head.className="colhead"; head.innerHTML="<span>Current wording</span><span>Your rewording</span>";
+  if(!(el.previousElementSibling&&el.previousElementSibling.classList.contains("colhead"))) el.parentNode.insertBefore(head,el);
+  el.innerHTML=""; el.appendChild(t);
+ });
+ function count(){var n=items.filter(function(i){return i.ta.value.trim();}).length; document.getElementById("count").textContent=n+(n===1?" change":" changes");}
+ count();
+ document.getElementById("copy").addEventListener("click",function(){
+  var ch=items.filter(function(i){return i.ta.value.trim();});
+  var lines=ch.length?["Wording changes"]:["No wording changes. Approved as written."];
+  ch.forEach(function(i){lines.push("");lines.push(i.sec+", "+i.part);lines.push("Was: "+i.orig);lines.push("Now: "+i.ta.value.trim());});
+  var text=lines.join("\n"); var out=document.getElementById("out"); out.textContent=text; out.style.display="block";
+  var btn=this; if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy my changes";},2000);},function(){btn.textContent="Copy the text below";});}else{btn.textContent="Copy the text below";}
+ });
+})();
+</script>
 </main></body></html>
