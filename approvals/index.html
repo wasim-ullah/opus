@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpusMeds: approvals checklist</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDF6E3;color:#1A1A2E;font:16px/1.6 Arial,Helvetica,sans-serif}
+main{max-width:900px;margin:0 auto;padding:40px 22px 80px}
+h1,h2{font-family:'PT Serif',Georgia,serif;color:#033A35;line-height:1.2}
+h1{font-size:32px;margin:0 0 6px} h2{font-size:23px;margin:40px 0 10px;border-top:1px solid #E9DFC6;padding-top:22px}
+.sub{color:#5a6a64;margin:0 0 20px}
+.note{background:#fff;border-left:4px solid #C2A57B;padding:14px 18px;border-radius:6px;margin:14px 0}
+a{color:#033A35}
+.item{background:#fff;border-radius:10px;padding:16px 18px;margin:12px 0;border:1px solid #E9DFC6}
+.item h3{font-family:'PT Serif',Georgia,serif;font-size:18px;margin:0 0 4px;color:#033A35}
+.item p{margin:4px 0;font-size:15px}
+.meta{font-size:13.5px;color:#5a6a64}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.choices label{border:1px solid #C2A57B;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14.5px;background:#FDF6E3}
+.choices input{position:absolute;opacity:0;pointer-events:none}
+.choices input:checked+span{font-weight:700}
+.choices label:has(input:checked){background:#033A35;color:#fff;border-color:#033A35}
+textarea{width:100%;box-sizing:border-box;margin-top:8px;border:1px solid #E9DFC6;border-radius:6px;padding:8px;font:14px Arial,sans-serif;min-height:38px}
+.bar{position:sticky;bottom:0;background:#033A35;color:#fff;padding:12px 18px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:30px}
+.bar button{background:#C2A57B;color:#1A1A2E;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}
+pre{white-space:pre-wrap;background:#fff;border-radius:8px;padding:14px;font-size:14px;display:none}
+</style></head><body><main>
+<p class="meta"><a href="/">Back to the main dashboard</a></p>
+<h1>Approvals checklist</h1>
+<p class="sub">Prepared by Wasim Ullah on 29 December 2026. Everything below waits on your decision before it goes live or changes.</p>
+<div class="note">Pick an answer for each item and add a note if needed. When you're done, tap <b>Copy my answers</b> at the bottom and paste them into WhatsApp. Nothing on this page changes the store or the ads.</div>
+
+<div id="list"></div>
+
+<div class="bar"><span id="count">0 of 0 answered</span><button id="copy">Copy my answers</button></div>
+<pre id="out"></pre>
+
+<script>
+var groups = [
+ {name:"New Year offers", items:[
+  {id:"o1", t:"Offer 1: 50% off the first month (birth control and sexual health)", d:"New customers only, one use each, ends 31 January. Monthly plans get 50% off the first payment, then renew at the regular price. One-time orders get 50% off one month's supply.", m:"Rules, ad and page wording in the approvals doc."},
+  {id:"o2", t:"Offer 2: free minoxidil 2%, $7.99 shipping", d:"Own page, short checkout, no questionnaire, lower 48 states, one per customer, no subscription. Can't be combined with Offer 1.", m:"Needs the Drug Facts label photo, stock count and expiration dates first."},
+  {id:"o3", t:"Offer ad and page wording", d:"Google, Meta, banner, product card, checkout and terms wording for both offers.", m:"All wording is in the approvals doc."},
+  {id:"o4", t:"Test orders on iPhone and Android before launch", d:"One full order per offer on each phone through live Stripe, refunded straight after.", m:"Tell us who will place the test orders."}
+ ]},
+ {name:"Google Ads", items:[
+  {id:"g1", t:"Switch on both Google Search campaigns once Google approves the appeal", d:"Sexual health and birth control, $25 a day each, New York and Florida. Target cost per order: $40 sexual health, $30 birth control.", m:"Appeal submitted 25 December. We'll send you the result first."},
+  {id:"g2", t:"YouTube ads after Google Search is running", d:"Uses the same Google approval and conversion tracking (order value only).", m:"Budget proposed separately before launch."}
+ ]},
+ {name:"Channels", items:[
+  {id:"c1", t:"Apply for Microsoft Ads (Bing)", d:"They accept LegitScript certification. We apply first and only run once they approve.", m:"No spend until you approve a budget."},
+  {id:"c2", t:"Move Meta to top of the funnel from January", d:"Meta limits health accounts on purchase optimization, so Meta builds reach and audiences that feed the sales channels. The current checkout campaigns run until early January at $75 a day under the pause rules.", m:""},
+  {id:"c3", t:"Free guide and email series to collect and convert leads", d:"A short guide people get by email, then a FluentCRM email series that leads to the questionnaire. No condition names in subject lines and no health data to any platform.", m:"Guide and email wording sent for approval before anything goes out."}
+ ]},
+ {name:"Website", items:[
+  {id:"w1", t:"Overall go-ahead for the website redesign", d:"Redesign inside your current WordPress CMS with a completely new look. Your team keeps editing in WordPress afterwards.", m:"Full plan: <a href='/website/'>website audit and redesign plan</a>. Go-ahead needed before 4 January to keep the timeline."},
+  {id:"w2", t:"Creative subscriptions for the new site and ads", d:"Unsplash+ about $20 a month for stock images and Higgsfield Plus $59 a month for AI images and video. Can be cancelled after the main build.", m:"Stock or AI images will never be shown as real OpusMeds staff or patients."},
+  {id:"w3", t:"Checkout reminder emails and texts", d:"Automated reminders to people who start checkout but don't finish, with the new design.", m:"Wording sent for approval before anything goes out."}
+ ]}
+];
+var choices = ["Approve","Not now","Let's discuss"];
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem("opus_approvals") || "{}"); } catch(e) {}
+function save(){ try { localStorage.setItem("opus_approvals", JSON.stringify(saved)); } catch(e) {} }
+var list = document.getElementById("list"), total = 0;
+groups.forEach(function(g){
+ var h = document.createElement("h2"); h.textContent = g.name; list.appendChild(h);
+ g.items.forEach(function(it){
+  total++;
+  var s = saved[it.id] || {};
+  var div = document.createElement("div"); div.className = "item";
+  var html = "<h3>"+it.t+"</h3><p>"+it.d+"</p>"+(it.m?"<p class='meta'>"+it.m+"</p>":"")+"<div class='choices'>";
+  choices.forEach(function(c){
+   html += "<label><input type='radio' name='"+it.id+"' value='"+c+"'"+(s.c===c?" checked":"")+"><span>"+c+"</span></label>";
+  });
+  html += "</div><textarea placeholder='Note (optional)'></textarea>";
+  div.innerHTML = html;
+  var ta = div.querySelector("textarea"); ta.value = s.n || "";
+  div.querySelectorAll("input").forEach(function(r){ r.addEventListener("change", function(){ saved[it.id] = saved[it.id]||{}; saved[it.id].c = r.value; save(); update(); }); });
+  ta.addEventListener("input", function(){ saved[it.id] = saved[it.id]||{}; saved[it.id].n = ta.value; save(); });
+  list.appendChild(div);
+ });
+});
+function update(){
+ var n = 0; groups.forEach(function(g){ g.items.forEach(function(it){ if (saved[it.id] && saved[it.id].c) n++; }); });
+ document.getElementById("count").textContent = n + " of " + total + " answered";
+}
+update();
+document.getElementById("copy").addEventListener("click", function(){
+ var lines = ["Approvals"];
+ groups.forEach(function(g){
+  lines.push(""); lines.push(g.name);
+  g.items.forEach(function(it){
+   var s = saved[it.id] || {};
+   lines.push("- " + it.t + ": " + (s.c || "No answer") + (s.n ? " (" + s.n.trim() + ")" : ""));
+  });
+ });
+ var text = lines.join("\n");
+ var out = document.getElementById("out"); out.textContent = text; out.style.display = "block";
+ var btn = this;
+ function done(){ btn.textContent = "Copied"; setTimeout(function(){ btn.textContent = "Copy my answers"; }, 2000); }
+ if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function(){ btn.textContent = "Copy the text below"; }); }
+ else { btn.textContent = "Copy the text below"; }
+});
+</script>
+</main></body></html>
